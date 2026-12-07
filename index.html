@@ -148,14 +148,29 @@ section{padding:88px 0}
 .card .mono{color:var(--muted);font-size:11px}
 .datos{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}.datos li{border-left:2px solid var(--blue);padding-left:12px}.datos small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.datos a,.datos span{color:var(--ink);font-weight:600;text-decoration:none;font-size:16px}.datos a:hover{color:var(--blue)}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
-/* Galería de fotos */
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.grid-4 figure{margin:0;background:var(--surface);border:1px solid var(--rule);padding:6px}
-.grid-4 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.mas{margin:18px 0 48px;text-align:right}
+/* Proyectos con foto */
+.obras{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.obra{margin:0;position:relative;overflow:hidden;background:#0A0E1A;border-radius:6px;min-height:240px}
+.obra.big{grid-row:span 2}
+.obra img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.obra.big img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.obra:hover img{transform:scale(1.03)}
+.obra figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 22px 18px;background:linear-gradient(transparent,rgba(10,14,26,.9));color:#fff}
+.obra figcaption .mono{color:#8FB0FF;font-size:11px;display:block;margin-bottom:6px}
+.obra h3{font-size:24px;font-weight:700}
+.obra.big h3{font-size:30px}
+.obra p{margin:6px 0 0;color:#B0C2EB;font-size:15px}
+.obra .tag{position:absolute;top:12px;right:12px;font-family:var(--f-mono);font-size:10.5px;color:#fff;background:rgba(10,14,26,.6);padding:3px 9px;border-radius:999px}
+.mas{margin:22px 0 0;text-align:right}
 .mas a{color:var(--blue);font-weight:600;text-decoration:none}
 .mas a:hover{text-decoration:underline}
-@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.obras{grid-template-columns:1fr}.obra.big{grid-row:auto}.obra.big img{position:static;aspect-ratio:4/5}}
+/* Franja de confianza */
+.sellos{background:#0A0E1A;color:#B0C2EB;border-top:1px solid rgba(143,176,255,.18)}
+.sellos .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:18px 0}
+.sellos span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.sellos span::before{content:"";width:8px;height:8px;background:#8FB0FF;transform:rotate(45deg);flex:none}
+@media (max-width:760px){.sellos .wrap{display:grid;grid-template-columns:1fr 1fr}.sellos span{font-size:13.5px}}
 
 /* Contact */
 .contacto .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
@@ -207,7 +222,7 @@ footer a{color:var(--muted)}
       <div>
         <span class="mono eyebrow">Arquitectura &amp; Construcción · Lima, Perú</span>
         <h1>Del plano a la obra, con <em>un solo equipo.</em></h1>
-        <p class="lead">Ofrecemos soluciones arquitectónicas sustentables que transforman cada espacio en un proyecto único, combinando diseño, funcionalidad e innovación.</p>
+        <p class="lead">Planos, renders 3D, remodelaciones y construcción en Lima. Te acompañamos desde la primera idea hasta la entrega de tu obra.</p>
         <div class="ctas">
           <a class="btn js-wa" href="#contacto">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
@@ -218,6 +233,14 @@ footer a{color:var(--muted)}
       </div>
     </div>
     <span class="photo-ref">Imagen referencial</span>
+  </div>
+  <div class="sellos">
+    <div class="wrap">
+      <span>Cotización gratis</span>
+      <span>Planos y renders 3D</span>
+      <span>Construcción y supervisión</span>
+      <span>Oficina en Santiago de Surco</span>
+    </div>
   </div>
 
   <section id="servicios">
@@ -259,31 +282,24 @@ footer a{color:var(--muted)}
         <h2>Lo que diseñamos</h2>
         <p>Viviendas, edificios, locales comerciales y remodelaciones. Cada proyecto empieza con un buen plano.</p>
       </div>
-      <div class="grid-4">
-        <figure><img src="img/post-1.jpg" width="864" height="1080" loading="lazy" alt="Edificio multifamiliar: diseño, renders y construcción (imagen referencial)"></figure>
-        <figure><img src="img/post-2.jpg" width="864" height="1080" loading="lazy" alt="Interiores con luz natural, sala abierta al jardín (imagen referencial)"></figure>
-        <figure><img src="img/post-3.jpg" width="864" height="1080" loading="lazy" alt="Centro educativo: arquitectura institucional, diseño y planos (imagen referencial)"></figure>
-        <figure><img src="img/post-4.jpg" width="864" height="1080" loading="lazy" alt="Servicios de Danezcor: planos, remodelaciones, construcción, supervisión y renders 3D"></figure>
+      <div class="obras">
+        <figure class="obra big">
+          <img src="img/proyecto-edificio.jpg" width="800" height="1000" loading="lazy" alt="Fachada de edificio multifamiliar de cinco niveles al atardecer">
+          <span class="tag">Imagen referencial</span>
+          <figcaption><span class="mono">Vivienda multifamiliar</span><h3>Edificio multifamiliar</h3><p>Diseño arquitectónico, renders 3D y construcción.</p></figcaption>
+        </figure>
+        <figure class="obra">
+          <img src="img/proyecto-interior.jpg" width="1024" height="768" loading="lazy" alt="Sala con ventanales de piso a techo abierta al jardín y la piscina">
+          <span class="tag">Imagen referencial</span>
+          <figcaption><span class="mono">Interiores</span><h3>Espacios con luz natural</h3><p>Ambientes abiertos que se integran al jardín.</p></figcaption>
+        </figure>
+        <figure class="obra">
+          <img src="img/proyecto-educativo.jpg" width="944" height="708" loading="lazy" alt="Centro educativo con fachadas de colores y patios con áreas verdes">
+          <span class="tag">Imagen referencial</span>
+          <figcaption><span class="mono">Institucional</span><h3>Centro educativo</h3><p>Diseño y planos para arquitectura institucional.</p></figcaption>
+        </figure>
       </div>
       <p class="mas"><a href="https://www.instagram.com/danezcorsoluciones/">Más proyectos en Instagram →</a></p>
-      <div class="grid">
-        <figure class="card" style="margin:0">
-          <canvas data-draw="multi" aria-label="Elevación de edificio multifamiliar de cinco pisos"></canvas>
-          <figcaption class="cap"><h3>Edificio multifamiliar</h3><span class="mono">Elevación · Imagen referencial</span></figcaption>
-        </figure>
-        <figure class="card" style="margin:0">
-          <canvas data-draw="planta" aria-label="Planta de distribución de un departamento"></canvas>
-          <figcaption class="cap"><h3>Remodelación de departamento</h3><span class="mono">Planta · Imagen referencial</span></figcaption>
-        </figure>
-        <figure class="card" style="margin:0">
-          <canvas data-draw="local" aria-label="Fachada de local comercial"></canvas>
-          <figcaption class="cap"><h3>Local comercial</h3><span class="mono">Fachada · Imagen referencial</span></figcaption>
-        </figure>
-        <figure class="card" style="margin:0">
-          <canvas data-draw="ampliacion" aria-label="Elevación de ampliación de segundo piso"></canvas>
-          <figcaption class="cap"><h3>Ampliación de segundo piso</h3><span class="mono">Elevación · Imagen referencial</span></figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
