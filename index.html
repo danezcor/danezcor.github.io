@@ -13,7 +13,13 @@
 <meta property="og:description" content="Planos, diseño, renders 3D, remodelaciones y construcción con un solo equipo. Cotiza gratis.">
 <meta property="og:url" content="https://danezcor.github.io/">
 <meta property="og:locale" content="es_PE">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Danezcor – Arquitectura & Construcción","url":"https://danezcor.github.io/","description":"Planos arquitectónicos, diseño, renders 3D, remodelaciones, construcción, supervisión y mantenimiento de obra.","areaServed":{"@type":"City","name":"Lima"},"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"sameAs":["https://www.facebook.com/share/1JKWxpyJ6V/"]}</script>
+<meta property="og:image" content="https://danezcor.github.io/img/portada.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Edificio multifamiliar diseñado por Danezcor (imagen referencial)">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/portada.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Danezcor – Arquitectura & Construcción","url":"https://danezcor.github.io/","image":"https://danezcor.github.io/img/portada.jpg","description":"Planos arquitectónicos, diseño, renders 3D, remodelaciones, construcción, supervisión y mantenimiento de obra.","areaServed":{"@type":"City","name":"Lima"},"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"sameAs":["https://www.facebook.com/share/1JKWxpyJ6V/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -94,6 +100,17 @@ nav a.l:hover{color:var(--ink)}
 .cajetin span{font-family:var(--f-mono);font-size:13px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 .ref{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:8px;text-align:right}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding:44px 0 40px;gap:36px}}
+/* Portada con foto */
+.hero.photo{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:center;color:#fff;border-bottom:0;background:linear-gradient(90deg,rgba(10,14,26,.93) 0%,rgba(10,14,26,.78) 42%,rgba(10,14,26,.25) 100%),linear-gradient(0deg,rgba(10,14,26,.65) 0%,transparent 35%),url(img/portada.jpg) center/cover no-repeat #0A0E1A}
+.hero.photo .wrap{grid-template-columns:1fr;padding:96px 0}
+.hero.photo h1{max-width:13ch}
+.hero.photo h1 em,.hero.photo .eyebrow{color:#8FB0FF}
+.hero.photo p.lead{color:#B0C2EB}
+.hero.photo .btn{background:#2E57B8;border-color:#2E57B8;color:#fff}
+.hero.photo .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero.photo .btn.ghost:hover{border-color:#fff}
+.photo-ref{position:absolute;right:20px;bottom:18px;font-family:var(--f-mono);font-size:11px;color:rgba(255,255,255,.85);background:rgba(10,14,26,.6);padding:4px 10px;border-radius:999px}
+@media (max-width:760px){.hero.photo{background:linear-gradient(rgba(10,14,26,.70),rgba(10,14,26,.88)),url(img/portada.jpg) center/cover no-repeat #0A0E1A}.hero.photo .wrap{padding:64px 0 80px}}
 
 /* Sections */
 section{padding:88px 0}
@@ -131,6 +148,14 @@ section{padding:88px 0}
 .card .mono{color:var(--muted);font-size:11px}
 .datos{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}.datos li{border-left:2px solid var(--blue);padding-left:12px}.datos small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.datos a,.datos span{color:var(--ink);font-weight:600;text-decoration:none;font-size:16px}.datos a:hover{color:var(--blue)}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
+/* Galería de fotos */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-4 figure{margin:0;background:var(--surface);border:1px solid var(--rule);padding:6px}
+.grid-4 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.mas{margin:18px 0 48px;text-align:right}
+.mas a{color:var(--blue);font-weight:600;text-decoration:none}
+.mas a:hover{text-decoration:underline}
+@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
 
 /* Contact */
 .contacto .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
@@ -177,7 +202,7 @@ footer a{color:var(--muted)}
 </header>
 
 <main id="inicio">
-  <div class="hero">
+  <div class="hero photo">
     <div class="wrap">
       <div>
         <span class="mono eyebrow">Arquitectura &amp; Construcción · Lima, Perú</span>
@@ -191,18 +216,8 @@ footer a{color:var(--muted)}
           <a class="btn ghost" href="#servicios">Ver servicios</a>
         </div>
       </div>
-      <figure style="margin:0">
-        <div class="sheet">
-          <canvas id="c-hero" data-draw="casa" aria-label="Dibujo de elevación de una vivienda de dos pisos con cotas"></canvas>
-          <div class="cajetin">
-            <div><small>Proyecto</small><span>Vivienda unifamiliar · Elevación principal</span></div>
-            <div><small>Escala</small><span>1:100</span></div>
-            <div><small>Lámina</small><span>A-01</span></div>
-          </div>
-        </div>
-        <figcaption class="ref">Imagen referencial</figcaption>
-      </figure>
     </div>
+    <span class="photo-ref">Imagen referencial</span>
   </div>
 
   <section id="servicios">
@@ -244,6 +259,13 @@ footer a{color:var(--muted)}
         <h2>Lo que diseñamos</h2>
         <p>Viviendas, edificios, locales comerciales y remodelaciones. Cada proyecto empieza con un buen plano.</p>
       </div>
+      <div class="grid-4">
+        <figure><img src="img/post-1.jpg" width="864" height="1080" loading="lazy" alt="Edificio multifamiliar: diseño, renders y construcción (imagen referencial)"></figure>
+        <figure><img src="img/post-2.jpg" width="864" height="1080" loading="lazy" alt="Interiores con luz natural, sala abierta al jardín (imagen referencial)"></figure>
+        <figure><img src="img/post-3.jpg" width="864" height="1080" loading="lazy" alt="Centro educativo: arquitectura institucional, diseño y planos (imagen referencial)"></figure>
+        <figure><img src="img/post-4.jpg" width="864" height="1080" loading="lazy" alt="Servicios de Danezcor: planos, remodelaciones, construcción, supervisión y renders 3D"></figure>
+      </div>
+      <p class="mas"><a href="https://www.instagram.com/danezcorsoluciones/">Más proyectos en Instagram →</a></p>
       <div class="grid">
         <figure class="card" style="margin:0">
           <canvas data-draw="multi" aria-label="Elevación de edificio multifamiliar de cinco pisos"></canvas>
